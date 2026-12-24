@@ -95,12 +95,12 @@ function text(t,x,y,size=18,color='white'){ctx.fillStyle=color;ctx.font=`bold ${
 
 /* SNAKE: collect 10 apples */
 function initSnake(){
- $('gameTag').textContent='Mila · Snake';$('gameTitle').textContent='Sammle 10 Äpfel 🍎';$('instructions').textContent='Steuere die Schlange mit den Pfeiltasten oder WASD. Sammle 10 Äpfel, ohne dich selbst oder den Rand zu berühren.';
+ $('gameTag').textContent='Mila · Snake';$('gameTitle').textContent='Sammle 15 Äpfel 🍎';$('instructions').textContent='Steuere die Schlange mit den Pfeiltasten oder WASD. Sammle 10 Äpfel, ohne dich selbst oder den Rand zu berühren.';
  $('hint').textContent='Tipp: Auf dem Handy kannst du die Richtungstasten unter dem Spielfeld nutzen.';
  canvas.width=400;canvas.height=400;
  const n=20,cell=20;let snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10}],dir={x:1,y:0},next={x:1,y:0},apples=0,food;
  function spawn(){do{food={x:Math.floor(Math.random()*n),y:Math.floor(Math.random()*n)}}while(snake.some(p=>p.x===food.x&&p.y===food.y));}
- function draw(){clear();for(let i=0;i<n;i++)for(let j=0;j<n;j++)rect(i*cell,j*cell,19,19,'#151e38');snake.forEach((p,i)=>rect(p.x*cell+1,p.y*cell+1,18,18,i?'#79f2c0':'#b4ffe0'));text('🍎',food.x*cell-1,food.y*cell+17,17);setScore(`Äpfel: ${apples}/10`);}
+ function draw(){clear();for(let i=0;i<n;i++)for(let j=0;j<n;j++)rect(i*cell,j*cell,19,19,'#151e38');snake.forEach((p,i)=>rect(p.x*cell+1,p.y*cell+1,18,18,i?'#79f2c0':'#b4ffe0'));text('🍎',food.x*cell-1,food.y*cell+17,17);setScore(`Äpfel: ${apples}/15`);}
  function tick(){dir=next;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=n||h.y>=n||snake.some(p=>p.x===h.x&&p.y===h.y)){lose('Oh nein! Die Schlange ist kollidiert.');return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){apples++;if(apples>=10){draw();win();return;}spawn();}else snake.pop();draw();}
  function change(d){if(d.x!==-dir.x||d.y!==-dir.y)next=d;}
  window.onkeydown=e=>{let m={ArrowUp:{x:0,y:-1},w:{x:0,y:-1},ArrowDown:{x:0,y:1},s:{x:0,y:1},ArrowLeft:{x:-1,y:0},a:{x:-1,y:0},ArrowRight:{x:1,y:0},d:{x:1,y:0}};if(m[e.key]){e.preventDefault();change(m[e.key]);}};
@@ -110,7 +110,7 @@ function initSnake(){
 
 /* TETRIS: clear 5 lines */
 function initTetris(){
- $('gameTag').textContent='Annina · Tetris';$('gameTitle').textContent='Schaffe 5 Reihen 🧱';$('instructions').textContent='Fülle Reihen lückenlos, damit sie verschwinden. Schaffe insgesamt 5 Reihen. Pfeiltasten: bewegen, ↑: drehen, Leertaste: schneller fallen.';
+ $('gameTag').textContent='Annina · Tetris';$('gameTitle').textContent='Schaffe 10 Reihen 🧱';$('instructions').textContent='Fülle Reihen lückenlos, damit sie verschwinden. Schaffe insgesamt 5 Reihen. Pfeiltasten: bewegen, ↑: drehen, Leertaste: schneller fallen.';
  $('hint').textContent='Auf dem Handy stehen Steuerknöpfe bereit.';canvas.width=300;canvas.height=600;
  const C=10,R=20,S=30;let grid=Array.from({length:R},()=>Array(C).fill(0)),lines=0,over=false;
  const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
@@ -118,7 +118,7 @@ function initTetris(){
  let piece;
  function fresh(){let s=shapes[Math.floor(Math.random()*shapes.length)];piece={m:s.map(r=>r.slice()),x:3,y:0,c:1+Math.floor(Math.random()*7)};if(hit(piece.m,piece.x,piece.y)){over=true;lose('Der Stapel ist oben angekommen!');}}
  function hit(m,x,y){for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)if(m[r][c]&&(x+c<0||x+c>=C||y+r>=R||(y+r>=0&&grid[y+r][x+c])))return true;return false;}
- function draw(){clear();rect(0,0,300,600,'#0b1021');for(let y=0;y<R;y++)for(let x=0;x<C;x++){if(grid[y][x])rect(x*S+1,y*S+1,S-2,S-2,colors[grid[y][x]]);else{ctx.strokeStyle='#26304d';ctx.strokeRect(x*S,y*S,S,S);}}if(piece)for(let y=0;y<piece.m.length;y++)for(let x=0;x<piece.m[y].length;x++)if(piece.m[y][x])rect((piece.x+x)*S+1,(piece.y+y)*S+1,S-2,S-2,colors[piece.c]);setScore(`Reihen: ${lines}/5`);}
+ function draw(){clear();rect(0,0,300,600,'#0b1021');for(let y=0;y<R;y++)for(let x=0;x<C;x++){if(grid[y][x])rect(x*S+1,y*S+1,S-2,S-2,colors[grid[y][x]]);else{ctx.strokeStyle='#26304d';ctx.strokeRect(x*S,y*S,S,S);}}if(piece)for(let y=0;y<piece.m.length;y++)for(let x=0;x<piece.m[y].length;x++)if(piece.m[y][x])rect((piece.x+x)*S+1,(piece.y+y)*S+1,S-2,S-2,colors[piece.c]);setScore(`Reihen: ${lines}/10`);}
  function lock(){piece.m.forEach((r,y)=>r.forEach((v,x)=>{if(v&&piece.y+y>=0)grid[piece.y+y][piece.x+x]=piece.c;}));let kept=grid.filter(row=>row.some(v=>!v));let cleared=R-kept.length;if(cleared){lines+=cleared;while(kept.length<R)kept.unshift(Array(C).fill(0));grid=kept;}if(lines>=5){draw();win();return;}fresh();}
  function down(){if(over)return;if(!hit(piece.m,piece.x,piece.y+1))piece.y++;else lock();draw();}
  function move(dx){if(!hit(piece.m,piece.x+dx,piece.y))piece.x+=dx;draw();}
