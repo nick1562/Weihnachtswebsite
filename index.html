@@ -95,7 +95,7 @@ function text(t,x,y,size=18,color='white'){ctx.fillStyle=color;ctx.font=`bold ${
 
 /* SNAKE: collect 10 apples */
 function initSnake(){
- $('gameTag').textContent='Mila · Snake';$('gameTitle').textContent='Sammle 15 Äpfel 🍎';$('instructions').textContent='Steuere die Schlange mit den Pfeiltasten oder WASD. Sammle 10 Äpfel, ohne dich selbst oder den Rand zu berühren.';
+ $('gameTag').textContent='Mila · Snake';$('gameTitle').textContent='Sammle 15 Äpfel 🍎';$('instructions').textContent='Steuere die Schlange mit den Pfeiltasten oder WASD. Sammle 15 Äpfel, ohne dich selbst oder den Rand zu berühren.';
  $('hint').textContent='Tipp: Auf dem Handy kannst du die Richtungstasten unter dem Spielfeld nutzen.';
  canvas.width=400;canvas.height=400;
  const n=20,cell=20;let snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10}],dir={x:1,y:0},next={x:1,y:0},apples=0,food;
@@ -110,7 +110,7 @@ function initSnake(){
 
 /* TETRIS: clear 5 lines */
 function initTetris(){
- $('gameTag').textContent='Annina · Tetris';$('gameTitle').textContent='Schaffe 10 Reihen 🧱';$('instructions').textContent='Fülle Reihen lückenlos, damit sie verschwinden. Schaffe insgesamt 5 Reihen. Pfeiltasten: bewegen, ↑: drehen, Leertaste: schneller fallen.';
+ $('gameTag').textContent='Annina · Tetris';$('gameTitle').textContent='Schaffe 10 Reihen 🧱';$('instructions').textContent='Fülle Reihen lückenlos, damit sie verschwinden. Schaffe insgesamt 10 Reihen. Pfeiltasten: bewegen, ↑: drehen, Leertaste: schneller fallen.';
  $('hint').textContent='Auf dem Handy stehen Steuerknöpfe bereit.';canvas.width=300;canvas.height=600;
  const C=10,R=20,S=30;let grid=Array.from({length:R},()=>Array(C).fill(0)),lines=0,over=false;
  const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
