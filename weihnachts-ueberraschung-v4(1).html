@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine kleine Überraschung 🎁</title>
+<style>
+:root{--bg:#101426;--panel:#1b2340;--ink:#f7f4ff;--muted:#b9bfd8;--pink:#c83d54;--mint:#a9d8b0;--yellow:#f4d27a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#34345d 0,transparent 35%),radial-gradient(circle at 90% 80%,#254b3b 0,transparent 32%),linear-gradient(145deg,#101d20,#172b2a 55%,#281b25);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(920px,100%)}.panel{background:linear-gradient(145deg,#1d3533f2,#202940f2);border:1px solid #ffffff20;border-radius:26px;padding:clamp(20px,4vw,38px);box-shadow:0 24px 80px #0006}
+h1,h2,p{margin-top:0}h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin-bottom:12px}h2{font-size:1.7rem}.eyebrow{color:#d8c17b;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem}.muted{color:var(--muted)}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.choice,button{border:0;border-radius:16px;padding:15px 20px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s}.choice{background:linear-gradient(145deg,#31564a,#293d48);color:white;min-height:110px;font-size:1.25rem}.choice span{display:block;font-size:2rem;margin-bottom:4px}.choice:hover,button:hover{transform:translateY(-2px);filter:brightness(1.12)}button{background:linear-gradient(135deg,#d44b5c,#a92f48);color:#fff7e9}.secondary{background:#3a456c;color:white}.gamehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stat{background:#303b64;border-radius:999px;padding:8px 14px;font-weight:800}.stage{display:grid;place-items:center;background:#10172d;border:1px solid #ffffff1b;border-radius:18px;padding:14px;margin:18px 0;min-height:260px}canvas{display:block;max-width:100%;height:auto;background:#0b1021;border-radius:8px;image-rendering:pixelated}.controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:12px 0}.controls button{min-width:52px;padding:10px 14px}.actions{display:flex;gap:10px;flex-wrap:wrap}.hint{font-size:.92rem;color:var(--muted)}.hidden{display:none!important}.gift{border:1px dashed var(--yellow);border-radius:20px;padding:24px;text-align:center;background:#ffd66b12;margin-top:20px}.gift .big{font-size:3rem}.gift p{font-size:1.1rem}.mobilepad{display:none}
+body:before{content:"✦  ❄  ✧     ❄       ✦   ❄";position:fixed;top:10px;left:0;width:100%;text-align:center;color:#e8e4d0aa;letter-spacing:1.2em;pointer-events:none;font-size:1.1rem}
+.gift{perspective:900px;animation:giftPop .8s cubic-bezier(.2,.9,.25,1.2) both;background:linear-gradient(145deg,#f8e9bd18,#c83d5420)}
+.gift .big{animation:giftBounce 1.1s ease-in-out infinite alternate}
+@keyframes giftPop{0%{opacity:0;transform:translateY(35px) scale(.72) rotateX(-18deg)}65%{opacity:1;transform:translateY(-7px) scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes giftBounce{to{transform:translateY(-7px) rotate(5deg)}}
+.chest{font-size:5rem;display:inline-block;margin:8px auto 16px;filter:drop-shadow(0 8px 8px #0007);animation:chestIdle 1.1s ease-in-out infinite alternate;transform-origin:50% 85%}
+.chest.opened{animation:chestOpen .55s ease forwards}
+@keyframes chestIdle{to{transform:translateY(-7px) rotate(4deg) scale(1.05)}}
+@keyframes chestOpen{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.22) rotate(-10deg)}70%{transform:scale(1.25) rotate(10deg);filter:drop-shadow(0 0 24px #ffe58a)}100%{transform:scale(.7) translateY(-18px);opacity:.2}}
+.gift-card{max-width:390px;margin:18px auto;padding:18px 20px 16px;border:3px solid #e8c76f;border-radius:22px;background:linear-gradient(145deg,#fff1c8,#e8d39b 48%,#fff5d8);color:#3a2830;box-shadow:0 12px 35px #0008,inset 0 0 0 4px #fff8;animation:cardReveal .8s cubic-bezier(.15,.9,.25,1.25) both;transform-origin:50% 80%}
+@keyframes cardReveal{0%{opacity:0;transform:translateY(60px) rotateX(35deg) scale(.5)}65%{opacity:1;transform:translateY(-8px) rotateX(-5deg) scale(1.06)}100%{opacity:1;transform:none}}
+.card-ribbon{font-size:.78rem;letter-spacing:.15em;font-weight:900;color:#9b3346}
+.card-art{font-size:3.3rem;margin:10px 0}
+.gift-card p{font-size:1.08rem;font-weight:750;line-height:1.5;margin:12px 0}
+.card-foot{font-size:.82rem;color:#8a5a4a;font-weight:800}\n.download-voucher{margin-top:16px;background:linear-gradient(135deg,#31564a,#263f39);color:#fff8e8;font-size:.92rem;padding:11px 16px}
+
+
+@media(max-width:620px){.choices{grid-template-columns:1fr}.choice{min-height:75px}.choice span{display:inline;margin-right:8px}.panel{padding:20px}.mobilepad{display:flex}}
+</style>
+</head>
+<body>
+<main>
+<section id="home" class="panel">
+ <div class="eyebrow">Eine kleine Herausforderung</div>
+ <h1>Wer bist du?</h1>
+ <p class="muted">Wähle deinen Namen, meistere dein kleines Spiel und sichere dir deine Überraschung. Viel Glück! ✨</p>
+ <div class="choices">
+  <button class="choice" onclick="startGame('mila')"><span>🐍</span>Mila</button>
+  <button class="choice" onclick="startGame('ronnie')"><span>🫧</span>Ronnie</button>
+  <button class="choice" onclick="startGame('annina')"><span>🧱</span>Annina</button>
+ </div>
+</section>
+<section id="game" class="panel hidden">
+ <div class="gamehead"><div><div class="eyebrow" id="gameTag">Deine Challenge</div><h2 id="gameTitle">Spiel</h2></div><div class="stat" id="score">Punkte: 0</div></div>
+ <p class="muted" id="instructions"></p>
+ <div class="stage"><canvas id="board" width="480" height="360" aria-label="Spielfeld"></canvas></div>
+ <div class="controls" id="controls"></div>
+ <div class="hint" id="hint"></div>
+ <div class="actions" style="margin-top:16px"><button class="secondary" onclick="restartGame()">↻ Nochmal versuchen</button><button class="secondary" onclick="goHome()">← Zur Namensauswahl</button></div>
+ <div id="gift" class="gift hidden"><h2>Geschafft! 🎉</h2><p>Du hast die Überraschung freigeschaltet.</p><div id="chest" class="chest">🎁</div><button id="openGift" onclick="openGiftCard()">Geschenk öffnen ✨</button><div id="giftCard" class="gift-card hidden"><div class="card-ribbon">✨ DEIN GUTSCHEIN ✨</div><div class="card-art">🎄</div><p id="giftText"></p><div class="card-foot">Mit Liebe verschenkt ❤️</div><button type="button" class="download-voucher" onclick="downloadVoucher()">⬇ Gutschein herunterladen</button></div><button class="secondary" onclick="goHome()">Zurück zur Auswahl</button></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('board'),ctx=canvas.getContext('2d');
+let current='',timer=null,keys={},gameState={};
+const gifts={
+ mila:"Gutschein für eine Übernachtungsparty mit Spieleabend und Essen in meinem neuen WG-Zimmer. 🏡🎲",
+ annina:"Ein Gutschein für eine Unternehmung oder ein Event, bei dem du sonst nicht dabei wärst – diesmal bist du mit dabei! (Nur, wenn ich alle anderen Beteiligten überzeugt kriege. Ich gebe mein Bestes! 😉)",
+ ronnie:"Tatkräftige und vollumfängliche Unterstützung bei der Problemfindung und Problemlösung der kaputten Solaranlage auf dem Garagendach. ☀️🔧"
+};
+function showGame(){ $('home').classList.add('hidden');$('game').classList.remove('hidden');$('gift').classList.add('hidden'); }
+function goHome(){stop();$('game').classList.add('hidden');$('home').classList.remove('hidden');}
+function stop(){if(timer){clearInterval(timer);timer=null}keys={};}
+function startGame(who){current=who;showGame();restartGame();}
+function restartGame(){stop();$('gift').classList.add('hidden');$('board').classList.remove('hidden');$('controls').innerHTML='';$('score').textContent='';if(current==='mila')initSnake();if(current==='annina')initTetris();if(current==='ronnie')initBubble();}
+function win(){stop();$('score').textContent='Geschafft!';$('giftText').textContent=gifts[current];$('gift').classList.remove('hidden');$('giftCard').classList.add('hidden');$('chest').classList.remove('opened');$('openGift').classList.remove('hidden');$('board').classList.add('hidden');$('controls').innerHTML='';}
+function openGiftCard(){ $('chest').classList.add('opened'); $('openGift').classList.add('hidden'); setTimeout(()=>$('giftCard').classList.remove('hidden'),420); }
+function downloadVoucher(){
+ const c=document.createElement('canvas'),g=c.getContext('2d');
+ c.width=1200;c.height=800;
+ const bg=g.createLinearGradient(0,0,1200,800);bg.addColorStop(0,'#fff2c9');bg.addColorStop(.52,'#ead39b');bg.addColorStop(1,'#fff8df');
+ g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
+ g.strokeStyle='#a9823d';g.lineWidth=14;g.strokeRect(28,28,1144,744);
+ g.strokeStyle='#fff9e8';g.lineWidth=4;g.strokeRect(48,48,1104,704);
+ g.textAlign='center';g.fillStyle='#9b3346';g.font='bold 34px Georgia,serif';g.fillText('✦  DEIN GUTSCHEIN  ✦',600,135);
+ g.font='76px Georgia,serif';g.fillStyle='#31564a';g.fillText('🎄',600,255);
+ g.fillStyle='#49333a';g.font='bold 38px Georgia,serif';
+ const words=gifts[current].split(/\\s+/);let line='',lines=[],maxWidth=920;
+ words.forEach(word=>{const test=line?line+' '+word:word;if(g.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;});
+ if(line)lines.push(line);
+ const fontSize=lines.length>6?31:lines.length>4?35:40;g.font=`bold ${fontSize}px Georgia,serif`;
+ const lineHeight=fontSize*1.5;let y=365-(lines.length*lineHeight)/2+lineHeight/2;
+ lines.forEach(l=>{g.fillText(l,600,y,maxWidth);y+=lineHeight;});
+ g.fillStyle='#8a5a4a';g.font='bold 27px Georgia,serif';g.fillText('Mit Liebe verschenkt',600,690);
+ g.font='25px Georgia,serif';g.fillText('Frohe Weihnachten ✨',600,730);
+ const link=document.createElement('a');link.download='Gutschein-'+current+'.png';link.href=c.toDataURL('image/png');link.click();
+}
+function lose(msg){stop();$('hint').textContent=msg+' Drücke „Nochmal versuchen“, um es erneut zu probieren.';}
+function button(label,fn){let b=document.createElement('button');b.textContent=label;b.className='secondary';b.onclick=fn;$('controls').appendChild(b);return b;}
+function setScore(t){$('score').textContent=t;}
+function clear(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+function text(t,x,y,size=18,color='white'){ctx.fillStyle=color;ctx.font=`bold ${size}px system-ui`;ctx.fillText(t,x,y);}
+
+/* SNAKE: collect 10 apples */
+function initSnake(){
+ $('gameTag').textContent='Mila · Snake';$('gameTitle').textContent='Sammle 10 Äpfel 🍎';$('instructions').textContent='Steuere die Schlange mit den Pfeiltasten oder WASD. Sammle 10 Äpfel, ohne dich selbst oder den Rand zu berühren.';
+ $('hint').textContent='Tipp: Auf dem Handy kannst du die Richtungstasten unter dem Spielfeld nutzen.';
+ canvas.width=400;canvas.height=400;
+ const n=20,cell=20;let snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10}],dir={x:1,y:0},next={x:1,y:0},apples=0,food;
+ function spawn(){do{food={x:Math.floor(Math.random()*n),y:Math.floor(Math.random()*n)}}while(snake.some(p=>p.x===food.x&&p.y===food.y));}
+ function draw(){clear();for(let i=0;i<n;i++)for(let j=0;j<n;j++)rect(i*cell,j*cell,19,19,'#151e38');snake.forEach((p,i)=>rect(p.x*cell+1,p.y*cell+1,18,18,i?'#79f2c0':'#b4ffe0'));text('🍎',food.x*cell-1,food.y*cell+17,17);setScore(`Äpfel: ${apples}/10`);}
+ function tick(){dir=next;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=n||h.y>=n||snake.some(p=>p.x===h.x&&p.y===h.y)){lose('Oh nein! Die Schlange ist kollidiert.');return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){apples++;if(apples>=10){draw();win();return;}spawn();}else snake.pop();draw();}
+ function change(d){if(d.x!==-dir.x||d.y!==-dir.y)next=d;}
+ window.onkeydown=e=>{let m={ArrowUp:{x:0,y:-1},w:{x:0,y:-1},ArrowDown:{x:0,y:1},s:{x:0,y:1},ArrowLeft:{x:-1,y:0},a:{x:-1,y:0},ArrowRight:{x:1,y:0},d:{x:1,y:0}};if(m[e.key]){e.preventDefault();change(m[e.key]);}};
+ [['↑',{x:0,y:-1}],['←',{x:-1,y:0}],['↓',{x:0,y:1}],['→',{x:1,y:0}]].forEach(([l,d])=>button(l,()=>change(d)));
+ spawn();draw();timer=setInterval(tick,125);
+}
+
+/* TETRIS: clear 5 lines */
+function initTetris(){
+ $('gameTag').textContent='Annina · Tetris';$('gameTitle').textContent='Schaffe 5 Reihen 🧱';$('instructions').textContent='Fülle Reihen lückenlos, damit sie verschwinden. Schaffe insgesamt 5 Reihen. Pfeiltasten: bewegen, ↑: drehen, Leertaste: schneller fallen.';
+ $('hint').textContent='Auf dem Handy stehen Steuerknöpfe bereit.';canvas.width=300;canvas.height=600;
+ const C=10,R=20,S=30;let grid=Array.from({length:R},()=>Array(C).fill(0)),lines=0,over=false;
+ const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
+ const colors=['','#79f2c0','#ffd66b','#ff78b7','#8fa7ff','#ff9b72','#b99cff','#75d9ff'];
+ let piece;
+ function fresh(){let s=shapes[Math.floor(Math.random()*shapes.length)];piece={m:s.map(r=>r.slice()),x:3,y:0,c:1+Math.floor(Math.random()*7)};if(hit(piece.m,piece.x,piece.y)){over=true;lose('Der Stapel ist oben angekommen!');}}
+ function hit(m,x,y){for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)if(m[r][c]&&(x+c<0||x+c>=C||y+r>=R||(y+r>=0&&grid[y+r][x+c])))return true;return false;}
+ function draw(){clear();rect(0,0,300,600,'#0b1021');for(let y=0;y<R;y++)for(let x=0;x<C;x++){if(grid[y][x])rect(x*S+1,y*S+1,S-2,S-2,colors[grid[y][x]]);else{ctx.strokeStyle='#26304d';ctx.strokeRect(x*S,y*S,S,S);}}if(piece)for(let y=0;y<piece.m.length;y++)for(let x=0;x<piece.m[y].length;x++)if(piece.m[y][x])rect((piece.x+x)*S+1,(piece.y+y)*S+1,S-2,S-2,colors[piece.c]);setScore(`Reihen: ${lines}/5`);}
+ function lock(){piece.m.forEach((r,y)=>r.forEach((v,x)=>{if(v&&piece.y+y>=0)grid[piece.y+y][piece.x+x]=piece.c;}));let kept=grid.filter(row=>row.some(v=>!v));let cleared=R-kept.length;if(cleared){lines+=cleared;while(kept.length<R)kept.unshift(Array(C).fill(0));grid=kept;}if(lines>=5){draw();win();return;}fresh();}
+ function down(){if(over)return;if(!hit(piece.m,piece.x,piece.y+1))piece.y++;else lock();draw();}
+ function move(dx){if(!hit(piece.m,piece.x+dx,piece.y))piece.x+=dx;draw();}
+ function rotate(){let m=piece.m[0].map((_,i)=>piece.m.map(row=>row[i]).reverse());if(!hit(m,piece.x,piece.y))piece.m=m;draw();}
+ function drop(){while(!hit(piece.m,piece.x,piece.y+1))piece.y++;down();}
+ window.onkeydown=e=>{if(over)return;if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e.key==='ArrowRight'||e.key==='d')move(1);if(e.key==='ArrowUp'||e.key==='w')rotate();if(e.key==='ArrowDown'||e.key==='s')down();if(e.key===' ')drop();};
+ button('←',()=>move(-1));button('Drehen ↻',rotate);button('→',()=>move(1));button('↓',down);button('⤓ Fallen',drop);
+ fresh();draw();timer=setInterval(down,650);
+}
+
+/* Bubble adventure: original mini platform game inspired by bubble-bursting arcade games.
+   Clear five short stages by trapping and popping every enemy bubble. */
+function initBubble(){
+ $('gameTag').textContent='Ronnie · Blubber-Abenteuer';
+ $('gameTitle').textContent='5 Level schaffen 🫧';
+ $('instructions').textContent='Bewege dich mit ←/→, springe mit ↑ und schieße mit Leertaste. Die Monster laufen auf den Plattformen herum. Berührst du eines, ist der Versuch vorbei! Springen geht vom Boden und von jeder Plattform.';
+ $('hint').textContent='Tipp: Mit ← oder → bestimmst du auch, in welche Richtung deine Blase fliegt. Die Level werden zunehmend schwieriger.';
+ canvas.width=480;canvas.height=320;
+ let level=1,player={x:35,y:255,vx:0,vy:0,grounded:false,facing:1},shots=[],enemies=[],platforms=[];
+ function setup(){
+   player={x:35,y:255,vx:0,vy:0,grounded:false,facing:1};shots=[];
+   // Each round gets a different platform arrangement, so routes and jumps change.
+   const layouts=[
+    [{x:0,y:292,w:480,h:28},{x:55,y:232,w:125,h:12},{x:300,y:232,w:125,h:12},{x:175,y:166,w:130,h:12},{x:28,y:105,w:100,h:12},{x:352,y:105,w:100,h:12}],
+    [{x:0,y:292,w:480,h:28},{x:25,y:238,w:105,h:12},{x:185,y:218,w:110,h:12},{x:350,y:238,w:105,h:12},{x:85,y:155,w:115,h:12},{x:285,y:145,w:125,h:12},{x:185,y:82,w:110,h:12}],
+    [{x:0,y:292,w:480,h:28},{x:35,y:245,w:150,h:12},{x:295,y:245,w:150,h:12},{x:195,y:195,w:90,h:12},{x:65,y:130,w:105,h:12},{x:310,y:115,w:105,h:12},{x:190,y:65,w:100,h:12}],
+    [{x:0,y:292,w:480,h:28},{x:20,y:220,w:90,h:12},{x:140,y:255,w:90,h:12},{x:265,y:220,w:90,h:12},{x:380,y:255,w:80,h:12},{x:85,y:145,w:115,h:12},{x:280,y:130,w:120,h:12}],
+    [{x:0,y:292,w:480,h:28},{x:50,y:250,w:100,h:12},{x:330,y:250,w:100,h:12},{x:145,y:205,w:190,h:12},{x:35,y:135,w:120,h:12},{x:325,y:125,w:120,h:12},{x:190,y:72,w:100,h:12}]
+   ];
+   platforms=layouts[level-1].map(p=>({...p}));
+   const elevated=platforms.map((p,i)=>({p,i})).filter(o=>o.i>0);
+   const spots=elevated.flatMap(({p,i})=>[
+     {x:p.x+p.w*.3,platform:i},{x:p.x+p.w*.72,platform:i}
+   ]);
+   const count=Math.min(3+level,spots.length);
+   // Spread monsters across different heights; choose varied points on each platform.
+   const chosen=[];
+   for(let i=0;i<count;i++){
+     const pick=spots[(i*2+level-1)%spots.length];
+     chosen.push({...pick});
+   }
+   enemies=chosen.map((spot,i)=>{
+     const p=platforms[spot.platform];
+     return {x:Math.max(p.x+14,Math.min(p.x+p.w-14,spot.x)),y:p.y-13,
+       vx:(i%2?1:-1)*(1.45+level*.5+(i%3)*.22),alive:true,platform:spot.platform};
+   });
+ }
+ function draw(){
+   clear();rect(0,0,480,320,'#101a34');
+   platforms.forEach(p=>{rect(p.x,p.y,p.w,p.h,'#53658d');rect(p.x,p.y,p.w,3,'#c7e4e6');});
+   rect(player.x,player.y,22,28,'#ffd66b');
+   ctx.fillStyle='#19213b';const eyeX=player.facing>0?player.x+14:player.x+5;
+   ctx.fillRect(eyeX,player.y+7,4,4);ctx.fillRect(eyeX,player.y+15,4,3);
+   shots.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='#8deaff';ctx.fill();ctx.strokeStyle='#e7fcff';ctx.stroke();});
+   enemies.forEach(e=>{if(e.alive){ctx.beginPath();ctx.arc(e.x,e.y,13,0,Math.PI*2);ctx.fillStyle='#ff5d83';ctx.fill();ctx.strokeStyle='#ffd6eb';ctx.stroke();ctx.fillStyle='#2b1834';ctx.fillRect(e.x-6,e.y-3,3,3);ctx.fillRect(e.x+3,e.y-3,3,3);}});
+   text(`LEVEL ${level}/5`,12,25,16,'#f4d27a');setScore(`Level ${level}/5 · Gegner: ${enemies.filter(e=>e.alive).length}`);
+ }
+ function fire(){shots.push({x:player.facing>0?player.x+25:player.x-3,y:player.y+13,vx:player.facing*(6.2+level*.15),r:8,life:65});}
+ function action(k){
+   if(k==='left'){player.vx=-3.4;player.facing=-1;}
+   if(k==='right'){player.vx=3.4;player.facing=1;}
+   if(k==='jump'&&player.grounded){player.vy=-9.4;player.grounded=false;}
+   if(k==='fire')fire();
+ }
+ function frame(){
+   player.x=Math.max(0,Math.min(458,player.x+player.vx));player.vx*=.78;
+   player.vy+=.46;let oldBottom=player.y+28;player.y+=player.vy;player.grounded=false;
+   platforms.forEach(p=>{
+     if(player.vy>=0&&player.x+20>p.x&&player.x+2<p.x+p.w&&player.y+28>=p.y&&oldBottom<=p.y+2){
+       player.y=p.y-28;player.vy=0;player.grounded=true;
+     }
+   });
+   if(player.y+28>=292){player.y=264;player.vy=0;player.grounded=true;}
+   enemies.forEach(e=>{
+     if(!e.alive)return;
+     const p=platforms[e.platform];e.x+=e.vx;
+     if(e.x<p.x+13||e.x>p.x+p.w-13)e.vx*=-1;
+     e.y=p.y-13;
+   });
+   enemies.forEach(e=>{
+     if(e.alive&&player.x<e.x+12&&player.x+22>e.x-12&&player.y<e.y+12&&player.y+28>e.y-12){
+       lose('Autsch! Du hast ein Monster berührt.');
+     }
+   });
+   if(!timer)return;
+   shots.forEach(s=>{s.x+=s.vx;s.life--;enemies.forEach(e=>{if(e.alive&&Math.hypot(s.x-e.x,s.y-e.y)<22){e.alive=false;s.life=0;}});});
+   shots=shots.filter(s=>s.life>0&&s.x>-10&&s.x<490);
+   if(enemies.every(e=>!e.alive)){if(level===5){draw();win();return;}level++;setup();}
+   draw();
+ }
+ window.onkeydown=e=>{
+   if(['ArrowLeft','ArrowRight','ArrowUp',' '].includes(e.key))e.preventDefault();
+   if(e.key==='ArrowLeft'||e.key==='a')action('left');
+   if(e.key==='ArrowRight'||e.key==='d')action('right');
+   if(e.key==='ArrowUp'||e.key==='w')action('jump');
+   if(e.key===' ')action('fire');
+ };
+ window.onkeyup=e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='ArrowRight'||e.key==='d')player.vx=0;};
+ button('←',()=>action('left'));button('Springen ↑',()=>action('jump'));button('→',()=>action('right'));button('🫧 Blase',()=>action('fire'));
+ setup();draw();timer=setInterval(frame,30);
+}
+window.addEventListener('blur',()=>{});
+</script>
+</body></html>
